@@ -1,26 +1,17 @@
-
 name: json smart formatting
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
-
+on: push
 jobs:
   formatting:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           java-version: 21
           distribution: 'temurin'
           cache: 'maven'
-          
       - name: Check formatting accessors-smart
         run: cd accessors-smart; ./mvnw spotless:check
 
